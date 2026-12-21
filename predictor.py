@@ -35,9 +35,10 @@ Sleep_hours = st.slider("Sleep hours", 0.0, 9.0, 7.0)
 Previous_score = st.slider("Previous score", 0, 100, 60)
 
 if st.button("Predict"):
-  data = pd.DataFrame([["study_hours", "attendance","sleep_hours", "previous_score"]],
-                      columns = ["study_hours", "attendance","sleep_hours", "previous_score"],
-                     )
+  data = pd.DataFrame(
+      [[Study_hours, Attendance_precent, Sleep_hours, Previous_score]],
+      columns=["study_hours", "attendance", "sleep_hours", "previous_score"],
+  )
   result = model.predict(data)[0]
   if result == 1:
     st.success("Pass ☑️")
